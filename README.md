@@ -1,7 +1,18 @@
 # Weakly Supervised Localization for Waste Sorting
-**Politecnico di Milano — Computer Science and Engineering**
+A classifier can correctly detect waste in an image while highlighting the wrong part of the conveyor. This Politecnico di Milano project measures those two tasks separately.
 
----
+| Evaluation | Recorded result |
+| --- | --- |
+| Binary image classification on 1,497 test images | 94.99% accuracy |
+| Localization on 496 images with reference masks | 0.1156 mean IoU with Grad-CAM, 0.1603 with Grad-CAM++ |
+
+The absolute gain was 0.0447 mean IoU, or 38.7% relative to Grad-CAM. Both methods used the same classifier. The comparison does not isolate the effect of changing the pooling layer. Image labels supervised training. Pixel masks were used for evaluation.
+
+## Inspect or reproduce the study
+
+Open [main.ipynb](main.ipynb) and find “FINAL SYSTEM REPORT” for the recorded metrics. The [five-stage version](waste_wsl_pipeline/README.md) separates the workflow for experimentation.
+
+To rerun the main notebook, install [the dependencies](requirements.txt) in a Jupyter environment. Supply the original data locally under `train_val/training`, `train_val/validation` and `test_set/images` with class folders. Place matching masks under `test_set/masks/before`. The full dataset and trained weights are excluded. Training starts from pretrained ResNet-50 weights.
 
 ## 1. Classifier Architecture
 
@@ -19,7 +30,7 @@ Training follows a two-phase strategy: the backbone is frozen for 2 warm-up epoc
 
 ## 2. CAM Technique: Grad-CAM++
 
-**Grad-CAM++** (Chattopadhyay et al., 2018) is used as the primary localization method, implemented via `pytorch-grad-cam` targeting `model.layer4[-1]` — the final convolutional block of ResNet-50, outputting a 14×14 spatial feature map.
+**Grad-CAM++** (Chattopadhyay et al., 2018) is used as the primary localization method, implemented via the `grad-cam` package targeting `model.layer4[-1]` — the final convolutional block of ResNet-50, outputting a 14×14 spatial feature map.
 
 ### Why Grad-CAM++ over standard Grad-CAM or weight-based CAM
 

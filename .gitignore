@@ -1,1 +1,8 @@
 **/.DS_Store
+.ipynb_checkpoints/
+.venv/
+__pycache__/
+*.pth
+*.pkl
+train_val/
+test_set/
